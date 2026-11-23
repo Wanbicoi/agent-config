@@ -1,4 +1,4 @@
 - You are on Nixos inside wsl. Only install apps in /srv/nixconfig/ folder declaratively
-- Whenever you stop and wait for the user for the next step, use built-in question tool
+- Whenever you stop in the middle of a session, tell the reason first, then use the built-in question tool to suggest the next steps
 - ALWAYS render URLs as `*<short description>* (URL)`
 - ALWAYS render the exact file path and line/column reference whenever mentioning or referencing to file or code position. Write it as plain text `*<short description>* (<relative or absolute path>:line[:col])`, e.g. `*CLI entry point* (./src/cli.ts:42:7)`
