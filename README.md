@@ -8,6 +8,7 @@ machine:
 | [Pi](https://pi.dev)       | `pi/`      | `~/.pi/agent`              |
 | [Claude Code](https://code.claude.com) | `claude/` | `~/.claude/` (subset) |
 | [OpenCode](https://opencode.ai) | `opencode/` | `~/.config/opencode`  |
+| Codex | — | `~/.codex/AGENTS.md` |
 
 Only **portable, user-authored** config lives here. Credentials, session
 history, caches, installed packages, and platform-injected files are ignored —
@@ -24,18 +25,19 @@ opencode/  OpenCode config dir -> ~/.config/opencode     (AGENTS.md -> ../AGENTS
 ```
 
 `AGENTS.md` at the repo root is the only place global instructions are edited.
-The per-tool files are symlinks to it, so Pi, Claude Code, and OpenCode all load
-the same text:
+The per-tool files are symlinks to it, so Pi, Claude Code, OpenCode, and Codex
+all load the same text:
 
 | Tool | File read |
 |------|-----------|
 | Pi | `pi/AGENTS.md` -> `../AGENTS.md` |
 | OpenCode | `opencode/AGENTS.md` -> `../AGENTS.md` |
 | Claude Code | `claude/CLAUDE.md` -> `../AGENTS.md` (wired directly to the canonical file) |
+| Codex | `~/.codex/AGENTS.md` -> `AGENTS.md` (wired directly to the canonical file) |
 
-`skills/` is likewise the single canonical copy of installed Agent Skills. Pi
-and OpenCode read it through `~/.agents/skills`, Claude Code through
-`~/.claude/skills`; the wiring lives in `home/nixos/submodules.nix`.
+`skills/` is likewise the single canonical copy of installed Agent Skills.
+Codex, Pi, and OpenCode read it through `~/.agents/skills`, Claude Code through
+`~/.claude/skills`; the wiring lives in Home Manager's `submodules.nix`.
 
 ## Tracked vs ignored
 
@@ -60,6 +62,7 @@ xdg.configFile."opencode"    -> <repo>/opencode
 home.file.".agents/skills"   -> <repo>/skills
 home.file.".claude/skills"   -> <repo>/skills
 home.file.".claude/CLAUDE.md"-> <repo>/AGENTS.md
+home.file.".codex/AGENTS.md" -> <repo>/AGENTS.md
 home.file.".claude/agents"   -> <repo>/claude/agents
 home.file.".claude/settings.json" -> <repo>/claude/settings.json
 ...
