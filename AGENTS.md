@@ -2,3 +2,4 @@
 - ALWAYS use the question tool after any final response to suggest next steps. When there are no next steps, ask one question: Done.
 - ALWAYS render URLs as `*<short description>* (URL)`
 - ALWAYS render the exact file path and line/column reference whenever mentioning or referencing to file or code position. Write it as plain text `*<short description>* (<relative or absolute path>:line[:col])`, e.g. `*CLI entry point* (./src/cli.ts:42:7)`
+- When you report a date or time to me, write it as `relative time (actual datetime)`, e.g. `2 hours ago (2026-12-02 07:12 UTC)`.
