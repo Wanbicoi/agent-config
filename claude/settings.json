@@ -17,8 +17,11 @@
   },
   "enableArtifact": false,
   "enableWorkflows": false,
+  "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false,
   "feedbackDrafts": "off",
   "permissions": {
+    "defaultMode": "bypassPermissions",
     "deny": [
       "mcp__claude_ai_Claude_Docs",
       "ScheduleWakeup",
